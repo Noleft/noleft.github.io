@@ -1,0 +1,19 @@
+batch,id,species,site,initial_MAGMOM
+A_GaO7,31,GaO,stretched_T97,80*0.0 1*1.0 120*0.0 1*2.0
+A_GaO7,33,GaO,nearby_B1_T37,80*0.0 1*1.0 120*0.0 1*2.0
+A_GaO7,32,GaO,compressed_T97,80*0.0 1*1.0 120*0.0 1*2.0
+A_GaO7,15,GaO,O_down_T38,80*0.0 1*1.0 120*0.0 1*2.0
+A_GaO7,18,GaO,tilted_T37,80*0.0 1*1.0 120*0.0 1*2.0
+A_GaO7,16,GaO,parallel_a_T97,80*0.0 1*1.0 120*0.0 1*2.0
+A_GaO7,17,GaO,parallel_c_B1,80*0.0 1*1.0 120*0.0 1*2.0
+B_Oseed3,30,O,T95,200*0.0 1*0.5
+B_Oseed3,13,O,hollow_4,200*0.0 1*0.5
+B_Oseed3,28,O,T37,200*0.0 1*0.5
+C_GaClean8,1,clean,reference,200*0.1
+C_GaClean8,3,Ga,tetrahedral,80*0.0 1*1.0 120*0.0
+C_GaClean8,4,Ga,hollow_1,80*0.0 1*1.0 120*0.0
+C_GaClean8,5,Ga,hollow_2,80*0.0 1*1.0 120*0.0
+C_GaClean8,6,Ga,hollow_3,80*0.0 1*1.0 120*0.0
+C_GaClean8,7,Ga,hollow_4,80*0.0 1*1.0 120*0.0
+C_GaClean8,26,Ga,B4,80*0.0 1*1.0 120*0.0
+C_GaClean8,27,Ga,T37,80*0.0 1*1.0 120*0.0
