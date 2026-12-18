@@ -89,6 +89,18 @@ def agreements(key):
                for a,b in combinations(O,2))
 fields=dict(
     flips=reversals('DFT1'),dpa_agree=agreements('DPA'),hyff_agree=agreements('HyFF'),
+    force_tex=rf"""\begin{{aligned}}
+    \mathbf r &= {triple(v08['DPA'])}\\
+    &\quad -{triple(v08['DFT2'])}\\
+    &= {triple(res)}\,\mathrm{{eV}}/\text{{Å}},\\
+    \lVert\mathbf r\rVert_2 &= {err:.6f}\,\mathrm{{eV}}/\text{{Å}}.
+    \end{{aligned}}""",
+    energy_tex=rf"""\begin{{aligned}}
+    \Delta E_{{08,09}}^{{\mathrm{{DPA}}}}&={gap('DPA'):.6f}\,\mathrm{{eV}},\\
+    \Delta E_{{08,09}}^{{(2)}}&={gap('DFT2'):.6f}\,\mathrm{{eV}},\\
+    |\delta_{{08,09}}|&=|{gap('DPA'):.6f}-{gap('DFT2'):.6f}|\\
+    &\approx {abs(gap('DPA')-gap('DFT2')):.6f}\,\mathrm{{eV}}.
+    \end{{aligned}}""",
     force_example=f"r = {triple(v08['DPA'])}<br>　− {triple(v08['DFT2'])}<br>　= {triple(res)} eV/Å<br>‖r‖₂ = {err:.6f} eV/Å",
     energy_example=f"DPA: {gap('DPA'):.6f} eV　·　DFT (2): {gap('DFT2'):.6f} eV<br>|δ₀₈,₀₉| = |{gap('DPA'):.6f} − {gap('DFT2'):.6f}| ≈ {abs(gap('DPA')-gap('DFT2')):.6f} eV",
 
