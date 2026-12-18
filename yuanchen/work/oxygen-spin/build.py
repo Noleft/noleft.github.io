@@ -71,7 +71,18 @@ def sitechart():
             v=float(r[m+'2'])
             yield f'<div class="bar"><span>{m}</span><div><i class="{m}" style="width:{v/limit*100}%"></i></div>{v:.3f}</div>'
         yield '</div>'
+v08={r['source']:vals(r,'Fx Fy Fz') for r in read('oxygen_spin9_forces') if int(r['id'])==8}
+res=[a-b for a,b in zip(v08['DPA'],v08['DFT2'])]
+err=math.sqrt(sum(x*x for x in res))
+assert abs(err-float(index(S)[8]['DPA2']))<1e-6
+def triple(v):
+    return '('+', '.join(f'{x:.6f}' for x in v)+')'
+def gap(k):
+    return float(index(O)[8][k])-float(index(O)[9][k])
 fields=dict(
+    force_example=f"r = {triple(v08['DPA'])}<br>　− {triple(v08['DFT2'])}<br>　= {triple(res)} eV/Å<br>‖r‖₂ = {err:.6f} eV/Å",
+    energy_example=f"DPA: {gap('DPA'):.6f} eV　·　DFT (2): {gap('DFT2'):.6f} eV<br>|δ₀₈,₀₉| = |{gap('DPA'):.6f} − {gap('DFT2'):.6f}| ≈ {abs(gap('DPA')-gap('DFT2')):.6f} eV",
+
     chart=''.join(sitechart()),
     vectors=table('O site|Source|Fx|Fy|Fz',([label(r),r['source']]+vals(r,'Fx Fy Fz') for r in read('oxygen_spin9_forces'))),
     count=len(E),paired=len(S),planned=len(P),pairs=len(O)*(len(O)-1)//2,

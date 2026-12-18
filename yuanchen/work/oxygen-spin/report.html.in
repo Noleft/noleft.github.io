@@ -4,15 +4,31 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f6f5;color:#18344a;font:16px/1.65 system-ui}main,header,nav{padding:0 5%;max-width:1240px;margin:auto}header{padding-block:36px 48px}aside{background:#102f43;color:white}aside a,small{color:#84e0d1}small{letter-spacing:2px;display:block;margin-top:44px}h1{font-size:clamp(34px,5vw,62px);letter-spacing:-.04em;line-height:1.1;margin:14px 0}header p{font-size:19px;color:#d1e4ee}p{max-width:810px}a{color:#006c64;text-underline-offset:4px}nav{display:flex;gap:24px;overflow:auto;white-space:nowrap;padding-block:15px;background:white}nav a{text-decoration:none;font-weight:600}section{margin:52px 0}h2{font-size:29px;line-height:1.2;letter-spacing:-.03em}b{color:#00746b}article,.scroll,details{background:white;border-radius:12px;margin:14px 0;padding:18px}article h3{margin-top:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px}.bar{display:grid;grid-template-columns:90px 1fr 46px;align-items:center;gap:10px;font:14px/2.35 monospace}.bar div{background:#edf3f6}i{height:11px;display:block;background:#7691ac}.On{background:#008477}.scroll{padding:0;overflow:auto;max-height:470px}table{width:100%;font:14px/1.55 ui-monospace,monospace;white-space:nowrap;border-spacing:0;text-align:right}th,td{padding:10px 14px;border-bottom:1px solid #e1e9ec}th{position:sticky;top:0;background:#23475b;color:white}td:first-child,th:first-child{text-align:left}tr:hover{background:#def4ed}summary{cursor:pointer;font-weight:bold}input{font:inherit;padding:8px;border:1px solid #90adb9;border-radius:6px;max-width:100%}.files{display:flex;gap:14px;flex-wrap:wrap;font:14px/2 monospace}.note{border-left:4px solid #e7aa53;padding-left:18px}footer{padding:24px 0;border-top:1px solid #aec0c6}
 @media print{.scroll{max-height:none}nav,input{display:none}table{font-size:9px}td,th{padding:3px}}
-.HyFF{background:#cc702e}.DPA{background:#126889}.site{padding:14px;background:white;border-radius:10px}.site .bar{line-height:1.8}.grid.sites{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}</style>
+.HyFF{background:#cc702e}.DPA{background:#126889}.site{padding:14px;background:white;border-radius:10px}.site .bar{line-height:1.8}.grid.sites{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.eq{background:#edf4f5;border-left:3px solid #008477;font:1.12rem/1.9 Georgia,serif;overflow:auto;padding:12px 16px;white-space:nowrap}
+.eq sub,.eq sup{font-size:.75em}
+#metrics article{padding:clamp(16px,3vw,34px)}
+#metrics h3{color:#006c64}section{scroll-margin-top:22px}
+</style>
 <aside><header><a href="../../index.html">← Yuanchen Lyu</a>　 /　 Surface science
 <small>RESEARCH DATA　 /　 17 DEC 2026</small>
 <h1>HyFF and DeePMD on β-Ga₂O₃(010)</h1>
 <p>How much does the DFT spin reference change the apparent accuracy of a machine-learning potential?</p>
 <strong>$count static geometries　 ·　 $paired paired oxygen sites　 ·　 $pairs oxygen energy differences</strong>
 </header></aside>
-<nav><a href="#spin">Spin effects</a><a href="#sites">Oxygen sites</a><a href="#baseline">Full benchmark</a><a href="#controls">Controls</a><a href="#data">Data &amp; methods</a></nav>
+<nav><a href="#intro">Introduction</a><a href="#metrics">Metric definitions</a><a href="#spin">Spin effects</a><a href="#sites">Oxygen sites</a><a href="#baseline">Full benchmark</a><a href="#controls">Controls</a><a href="#data">Data &amp; methods</a></nav>
 <main>
+<section id="intro"><h2>Why compare two electronic states at the same geometry?</h2>
+<p>Consider an oxygen atom arriving on β-Ga₂O₃(010). To screen candidate adsorption sites, we want to know which configurations lie lower in energy and which way the atom would initially move. The first question concerns energy differences between structures. The second concerns the local energy gradient, <b>F = −∇E</b>. A model can reproduce one accurately while missing the other.</p>
+<p>There is a second source of variation. A spin-unpolarized calculation constrains the two spin channels to have equal densities. A spin-polarized calculation lets them differ. At fixed nuclear coordinates, changing this constraint can alter both the energy and its slope. If the change were a constant energy offset across sites, it would cancel from every pair comparison. A site-dependent change can alter the predicted ordering.</p>
+<article><h3>Site 08 illustrates the problem</h3>
+<p>At the octahedral site the DFT force normal to the slab changes from −0.320 to +0.939 eV/Å. DPA predicts +0.916 eV/Å in both comparisons. DPA thus predicts an outward normal force, matching the sign of the polarized result.</p>
+<p>The full DPA force error falls from 1.903 to 0.062 eV/Å. This measures agreement with the chosen electronic state. It does not tell us whether DPA can predict a magnetic moment.</p></article>
+<h3>How the comparisons fit together</h3>
+<ol><li><b>Establish the baseline.</b> Score both potentials on six clean slabs and nine geometries each for Ga, O and Ga–O. Compare energies only within a composition.</li>
+<li><b>Change the DFT reference.</b> Repeat all nine single-O calculations at fixed coordinates with spin polarization. Reuse the original predictions so that only the reference changes.</li>
+<li><b>Check alternative explanations.</b> Compare a single Ga control, vary the HyFF multiplicity at one O site, and repeat the aggregate analysis without the largest force outlier.</li></ol>
+<p>These are static single points. A force indicates the local downhill direction before relaxation. Establishing a stable adsorption site or a migration barrier requires additional calculations.</p></section>
 <section id="spin"><h2>01　The choice of reference changes the errors</h2>
 <p>For single oxygen adsorbates, both models agree more closely on average with spin-polarized VASP calculations. The same model predictions enter both comparisons. “Off” and “On” refer to VASP ISPIN = 1 and 2, respectively.</p>
 <div class="grid">$plots</div>$stats
@@ -45,10 +61,40 @@ $base
 $control
 <p>Angles compare HyFF and DFT forces. Cell RMSE averages squared Cartesian component errors over all atoms before taking the square root. It can obscure a large local error on the adsorbate.</p>
 <details><summary>$planned planned spin checks · excluded from results</summary><p>The input manifests cover Ga–O configurations, alternative initial moments for oxygen and Ga or clean-slab controls. No verified outputs from these batches enter this release.</p>$queue</details></section>
-<section id="data"><h2>05　Methods and downloadable data</h2>
+<section id="metrics"><h2>05　Metric definitions and worked examples</h2>
+<p>Let <em>i</em> index a geometry, <em>a</em> an atom, and <em>m</em> either DPA or HyFF. Superscripts (1) and (2) label VASP ISPIN = 1 and 2. A hat denotes a model prediction. Energies are in eV per simulation cell, forces in eV/Å and angles in degrees. Calculations use the full exported precision.</p>
+<article><h3>1　How much does the reference itself move?</h3>
+<div class="eq">ΔE<sub>i</sub> = E<sub>i</sub><sup>(2)</sup> − E<sub>i</sub><sup>(1)</sup><br>
+Δ<b>F</b><sub>ia</sub> = <b>F</b><sub>ia</sub><sup>(2)</sup> − <b>F</b><sub>ia</sub><sup>(1)</sup><br>
+‖Δ<b>F</b><sub>ia</sub>‖₂ = √[(ΔF<sub>x</sub>)² + (ΔF<sub>y</sub>)² + (ΔF<sub>z</sub>)²]</div>
+<p>Negative ΔE means the polarized solution has a lower final VASP free energy (TOTEN). The signed ΔF<sub>y</sub> measures the change along the outward normal. The vector norm measures the full change, including lateral components. It can be large even if both forces have the same length.</p>
+<div class="eq">θ(<b>u</b>, <b>v</b>) = (180° / π) arccos[clip((<b>u</b> · <b>v</b>) / (‖<b>u</b>‖₂ ‖<b>v</b>‖₂), −1, 1)]</div>
+<p>The site table uses the two DFT vectors. The model control table uses the predicted and reference vectors. Clipping protects against numerical roundoff. The angle is undefined for a zero vector and sensitive to noise near zero. M is the final total cell magnetization from OSZICAR in μB. It includes the slab.</p></article>
+<article><h3>2　How far is each predicted force from DFT?</h3>
+<div class="eq">r<sub>iaα</sub> = F̂<sub>iaα</sub><sup>(m)</sup> − F<sub>iaα</sub><sup>(s)</sup>,　α ∈ {x, y, z},　s ∈ {1, 2}<br>
+e<sub>ia</sub> = √[r<sub>iax</sub>² + r<sub>iay</sub>² + r<sub>iaz</sub>²]<br>
+Mean force error = (1 / K) ∑<sub>i</sub> ∑<sub>a ∈ Aᵢ</sub> e<sub>ia</sub>,　K = ∑<sub>i</sub> |A<sub>i</sub>|</div>
+<p>A<sub>i</sub> contains the adsorbate atoms only. The Ga–O average counts 18 vectors across nine structures. A clean slab has no adsorbate score. The median is the middle sorted error, or the mean of the middle two for even K. The maximum is the largest individual error.</p>
+<p><b>Reproduce site 08.</b> Subtract the polarized oxygen force from the DPA prediction component by component.</p>
+<div class="eq">$force_example</div>
+<p>Taking the norm before averaging prevents errors of opposite sign from canceling. The mean responds to large residuals at rare sites. The median describes a typical observation.</p></article>
+<article><h3>3　Why can the whole-cell error look small?</h3>
+<div class="eq">RMSE<sub>cell,i</sub> = √[(1 / (3N<sub>i</sub>)) ∑<sub>a=1</sub><sup>Nᵢ</sup> ∑<sub>α∈{x,y,z}</sub> r<sub>iaα</sub>²]</div>
+<p>This metric includes every atom, including the slab. For a single adsorbed oxygen, N = 201 and the denominator is 603 Cartesian components. If only that oxygen had a residual of 1 eV/Å, its contribution alone would produce an RMSE of 1/√603 ≈ 0.041 eV/Å. This is why we also report site-specific vector errors.</p></article>
+<article><h3>4　Does the model reproduce energy differences?</h3>
+<div class="eq">E<sub>rel,i</sub> = E<sub>i</sub> − E<sub>ref</sub><br>
+δ<sub>ij</sub> = (Ê<sub>i</sub><sup>(m)</sup> − Ê<sub>j</sub><sup>(m)</sup>) − (E<sub>i</sub><sup>(s)</sup> − E<sub>j</sub><sup>(s)</sup>)<br>
+P = n(n − 1) / 2,　MAE<sub>pair</sub> = (1 / P) ∑<sub>i&lt;j</sub> |δ<sub>ij</sub>|</div>
+<p>Each method subtracts its own reference energy. Any constant offset cancels in the pair difference. For n geometries of one composition, each unordered pair receives equal weight. The nine oxygen sites yield 36 pairs. Excluding site 30 removes all eight pairs that contain it, leaving 28. Pairs sharing a geometry are statistically dependent.</p>
+<p><b>Reproduce pair 08 − 09.</b> Both differences are positive, so both methods place 09 lower. Their separation differs by the amount below.</p>
+<div class="eq">$energy_example</div>
+<p>This absolute residual contributes one term to the pair MAE. The metric measures the size of energy discrepancies. It does not directly count how many pairs reverse order.</p></article>
+</section>
+<section id="data"><h2>06　Methods and downloadable data</h2>
 <p><b>DFT.</b> The slab contains 200 atoms before adsorption. The surface normal is +y. Paired oxygen runs share coordinates, k points and nonmagnetic settings. Spin-polarized runs start with 2 μB on atom 201 and zero on the slab. Electronic convergence with one initialization does not establish the magnetic ground state.</p>
 <p><b>Models.</b> DeePMD-kit 3.2.1 runs DPA-4.1-Max-OAM without spin embedding. HyFF Mat-Pro V1.5 uses multiplicity 1 for the main comparison. Predictions are evaluated at fixed coordinates.</p>
-<p><b>Metrics.</b> Force error is the Euclidean norm of the predicted minus DFT force vector. Pair MAE averages |(Eᵢ − Eⱼ)model − (Eᵢ − Eⱼ)DFT| over all unordered pairs of the same composition. Pairs share structures and are statistically dependent.</p>
+<p><b>Electronic settings.</b> Oxygen single points use PBE, a 700 eV plane-wave cutoff, Γ-centered sampling with KSPACING = 0.28 Å⁻¹, Gaussian smearing of 0.05 eV, and EDIFF = 10⁻⁶ eV. Ionic steps and symmetry are disabled (NSW = 0, ISYM = 0).</p>
+<p><b>Pair validation.</b> The analysis checks identical POSCAR files, matching k points and common INCAR settings, electronic convergence and normal termination. It extracts the last TOTEN and TOTAL-FORCE block, then checks paired Cartesian positions to 10⁻⁶ Å. The oxygen force comes from atom 201.</p>
 <h3>CSV archive</h3><p>Use dpa4 for the original benchmark, oxygen_spin9 for paired total energies, vectors and site metrics, and hyff_spin for additional model checks. The planned file contains inputs only. Tables round values for display.</p>
 <div class="files">$files</div></section>
 <footer><a href="../../index.html">Yuanchen Lyu</a>　 /　 <a href="#">Back to top ↑</a></footer></main>
