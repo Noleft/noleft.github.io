@@ -79,7 +79,16 @@ def triple(v):
     return '('+', '.join(f'{x:.6f}' for x in v)+')'
 def gap(k):
     return float(index(O)[8][k])-float(index(O)[9][k])
+def reversals(key):
+    return sum((float(a[key])-float(b[key])) *
+               (float(a['DFT2'])-float(b['DFT2'])) < 0
+               for a,b in combinations(O,2))
+def agreements(key):
+    return sum((float(a[key])-float(b[key])) *
+               (float(a['DFT2'])-float(b['DFT2'])) > 0
+               for a,b in combinations(O,2))
 fields=dict(
+    flips=reversals('DFT1'),dpa_agree=agreements('DPA'),hyff_agree=agreements('HyFF'),
     force_example=f"r = {triple(v08['DPA'])}<br>　− {triple(v08['DFT2'])}<br>　= {triple(res)} eV/Å<br>‖r‖₂ = {err:.6f} eV/Å",
     energy_example=f"DPA: {gap('DPA'):.6f} eV　·　DFT (2): {gap('DFT2'):.6f} eV<br>|δ₀₈,₀₉| = |{gap('DPA'):.6f} − {gap('DFT2'):.6f}| ≈ {abs(gap('DPA')-gap('DFT2')):.6f} eV",
 
