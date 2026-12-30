@@ -119,5 +119,7 @@ fields=dict(
     control=table('System|Site|Multiplicity|ISPIN|HyFF error|Angle (°)|Cell RMSE',([r['species'],label(r),r['multiplicity'],r['ISPIN']]+vals(r,'err_norm angle_deg all_force_RMSE') for r in H)),
     queue=table('Batch|Site|Initial MAGMOM',([r['batch'],label(r),r['initial_MAGMOM']] for r in P)),
     files=''.join(f'<a download href="{p}">{p.name} ↓</a>' for p in sorted(Path('data').glob('*.csv'))))
+from progress import progress
+fields.update(progress(read,table,vals,mae))
 from string import Template
 Path('index.html').write_text(Template(Path('report.html.in').read_text()).substitute(fields))
