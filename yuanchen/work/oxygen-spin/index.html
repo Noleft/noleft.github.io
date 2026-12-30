@@ -3,34 +3,28 @@
 <title>Spin-dependent DFT references and HyFF fine-tuning for Ga and O adsorption on β-Ga₂O₃(010) | Yuanchen Lyu</title>
 <link rel="stylesheet" href="type/katex/katex.min.css">
 <link rel="stylesheet" href="../../../style.css">
-<link rel="stylesheet" href="paper.css">
+<link rel="stylesheet" href="paper.css?v=single-1">
 <script defer src="type/katex/katex.min.js"></script>
 <script defer src="equations.js"></script>
 <body>
-<header class="profile-header">
+<header class="report-header">
 <div class="profile-card work-hero-card">
-<p class="eyebrow">Research note · Yuanchen Lyu</p>
-<h1>Spin-dependent DFT references and HyFF fine-tuning for Ga and O adsorption on β-Ga₂O₃(010)</h1>
-<p class="lead">How does spin polarization change the ranking of adsorption sites? Does fine-tuning improve force predictions along new migration paths?</p>
+<p class="eyebrow">Research note · Yuanchen Lyu · <time datetime="2026-12-30">30 December 2026</time></p>
+<h1>Spin-dependent DFT references and HyFF fine-tuning for Ga and O <span>adsorption on β-Ga₂O₃(010)</span></h1>
+<p class="lead">We compare HyFF and DeePMD against 28 pairs of DFT calculations and test HyFF fine-tuning on 22 structures with 29 adsorbates.</p>
 <div class="hero-actions"><a class="btn" href="#overview">Key findings</a><a class="btn ghost" href="../../index.html">Yuanchen Lyu</a><a class="btn ghost" href="../../../index.html">Group</a></div></div>
-<aside class="profile-facts card"><h2>Quick facts</h2>
-<ul class="facts-list"><li><strong>Surface</strong> β-Ga₂O₃(010)</li>
-<li><strong>Adsorbates</strong> Ga, O and Ga–O</li>
-<li><strong>Reference</strong> 28 paired DFT geometries</li>
-<li><strong>Models</strong> HyFF and DeePMD</li>
-<li><strong>Transfer test</strong> 22 structures with 29 adsorbates</li></ul>
-<p class="work-meta">Updated 30 December 2026</p></aside></header>
+</header>
 <main class="content work-detail">
 <section class="card narrative-intro" id="overview">
 <p class="section-kicker">Key findings</p>
 <h2>M8 leads overall, while M0 leads on the 12 new structures</h2>
-<div class="narrative-grid"><div class="section-copy">
+<div class="section-copy">
 <p>Across 22 test structures, <strong>HyFF M8 reduced the mean adsorbate force error by 9.5%</strong> relative to pretrained M0. The improvement came from the original ten structures. On the twelve added structures, M0 gave more accurate forces.</p>
 <p>For migration studies, M0 also gave the smaller energy errors on both static scans. <a href="#transfer">Compare all five models →</a></p>
 </div>
 <figure class="overview-plot"><figcaption>Mean adsorbate force error <span>eV/Å · lower is better</span></figcaption>
-<div class="legend"><span>M0 · Pretrained</span><span>M8 · Fine-tuned</span></div><div class="subset"><span>Original 10</span><div><div class="series M0" aria-label="M0 0.222"><i style="width:100.00%"></i><b>0.222</b></div><div class="series M8" aria-label="M8 0.144"><i style="width:65.12%"></i><b>0.144</b></div></div></div><div class="subset"><span>Added 12</span><div><div class="series M0" aria-label="M0 0.100"><i style="width:45.35%"></i><b>0.100</b></div><div class="series M8" aria-label="M8 0.131"><i style="width:58.99%"></i><b>0.131</b></div></div></div><div class="subset"><span>All 22</span><div><div class="series M0" aria-label="M0 0.151"><i style="width:67.96%"></i><b>0.151</b></div><div class="series M8" aria-label="M8 0.136"><i style="width:61.53%"></i><b>0.136</b></div></div></div></figure></div>
-<dl class="key-results compact-results">
+<div class="legend"><span>M0 · Pretrained</span><span>M8 · Fine-tuned</span></div><div class="subset"><span>Original 10</span><div><div class="series M0" aria-label="M0 0.222"><i style="width:100.00%"></i><b>0.222</b></div><div class="series M8" aria-label="M8 0.144"><i style="width:65.12%"></i><b>0.144</b></div></div></div><div class="subset"><span>Added 12</span><div><div class="series M0" aria-label="M0 0.100"><i style="width:45.35%"></i><b>0.100</b></div><div class="series M8" aria-label="M8 0.131"><i style="width:58.99%"></i><b>0.131</b></div></div></div><div class="subset"><span>All 22</span><div><div class="series M0" aria-label="M0 0.151"><i style="width:67.96%"></i><b>0.151</b></div><div class="series M8" aria-label="M8 0.136"><i style="width:61.53%"></i><b>0.136</b></div></div></div></figure>
+<dl class="highlights">
 <div><dt>Spin reference</dt><dd><a href="#sites"><strong>11 of 36 pairs</strong></a> reversed their energy ordering when spin polarization was enabled for oxygen.</dd></div>
 <div><dt>Training duration</dt><dd><a href="#m9"><strong>M9 · Epochs 8 and 24</strong></a> minimized in-plane error and combined validation loss, respectively.</dd></div>
 </dl></section>
@@ -137,9 +131,9 @@ P = n(n − 1) / 2,　MAE<sub>pair</sub> = (1 / P) ∑<sub>i&lt;j</sub> |δ<sub>
 <details><summary>Table IX. Additional checks at sites 059 and 092</summary><p class="caption"><strong>Table IX.</strong> Additional oxygen checks. Force errors in eV/Å and absolute error in E₀₉₂ − E₀₅₉ in eV.</p>
 <div class="scroll"><table><thead><tr><th>Model</th><th>059</th><th>092</th><th>Mean</th><th>Normal</th><th>Pair error</th></tr></thead><tbody><tr><td>M0</td><td>0.044</td><td>0.103</td><td>0.073</td><td>0.058</td><td>0.006</td></tr><tr><td>M6</td><td>0.085</td><td>0.188</td><td>0.136</td><td>0.112</td><td>0.022</td></tr><tr><td>M7</td><td>0.161</td><td>0.214</td><td>0.188</td><td>0.162</td><td>0.026</td></tr><tr><td>M8</td><td>0.076</td><td>0.180</td><td>0.128</td><td>0.117</td><td>0.005</td></tr></tbody></table></div></details>
 </section><section class="card narrative-section" id="m9"><p class="section-kicker">M9 · Validation</p><h2>In-plane error reaches its minimum before validation loss</h2>
-<div class="narrative-grid"><div><p>M9 restarted from pretrained weights with the M8 weighting and a 50-epoch learning-rate schedule. Training reached the GPU memory limit during epoch 25. Epoch 24 was the last complete checkpoint and minimized the combined validation loss among completed epochs. The in-plane error reached its minimum at epoch 8. The changed schedule precludes treating epoch 10 as a repeat of the M8 endpoint.</p></div><div class="curve">
+<p>M9 restarted from pretrained weights with the M8 weighting and a 50-epoch learning-rate schedule. Training reached the GPU memory limit during epoch 25. Epoch 24 was the last complete checkpoint and minimized the combined validation loss among completed epochs. The in-plane error reached its minimum at epoch 8. The changed schedule precludes treating epoch 10 as a repeat of the M8 endpoint.</p><div class="curve">
 <svg role="img" aria-label="M9 validation errors in eV per angstrom by epoch" viewBox="0 0 680 252" style="display:block;width:100%;font:14px Arial"><path d="M54 205H655" stroke="#d5d9db"/><text x="12" y="210">0.05</text><path d="M54 161H655" stroke="#d5d9db"/><text x="12" y="166">0.09</text><path d="M54 117H655" stroke="#d5d9db"/><text x="12" y="122">0.13</text><path d="M54 73H655" stroke="#d5d9db"/><text x="12" y="78">0.17</text><path d="M54 29H655" stroke="#d5d9db"/><text x="12" y="34">0.21</text><text text-anchor="middle" x="55" y="224">0</text><text text-anchor="middle" x="155" y="224">4</text><text text-anchor="middle" x="255" y="224">8</text><text text-anchor="middle" x="355" y="224">12</text><text text-anchor="middle" x="455" y="224">16</text><text text-anchor="middle" x="555" y="224">20</text><text text-anchor="middle" x="655" y="224">24</text><g stroke="#193f62" stroke-width="2.5" stroke-dasharray="none" fill="none"><polyline points="55,42.24 80,41.73 105,46.69 130,60.33 155,69.10 180,76.63 205,92.26 230,95.44 255,92.77 280,96.44 305,96.90 330,91.94 355,95.55 380,96.48 405,91.35 430,98.43 455,99.93 480,99.75 505,106.40 530,102.83 555,103.52 580,107.13 605,108.29 630,112.19 655,112.65"/><path d="M160 11h30"/></g><text x="196" y="16">Vector</text><g stroke="#97512e" stroke-width="2.5" stroke-dasharray="7 3" fill="none"><polyline points="55,94.36 80,91.06 105,92.31 130,104.67 155,106.27 180,110.83 205,129.63 230,132.15 255,129.08 280,135.90 305,139.01 330,134.75 355,141.40 380,144.14 405,139.23 430,148.49 455,150.21 480,150.61 505,157.38 530,153.84 555,154.20 580,158.27 605,159.15 630,164.82 655,164.64"/><path d="M303 11h30"/></g><text x="339" y="16">Normal</text><g stroke="#4e7868" stroke-width="2.5" stroke-dasharray="3 2" fill="none"><polyline points="55,139.76 80,139.76 105,145.09 130,151.73 155,160.77 180,167.87 205,171.70 230,173.83 255,175.31 280,174.00 305,173.20 330,171.94 355,171.26 380,170.41 405,169.28 430,169.11 455,169.35 480,168.82 505,169.55 530,168.75 555,168.94 580,169.13 605,169.44 630,168.88 655,169.28"/><path d="M455 11h30"/></g><text x="491" y="16">In-plane</text><text x="337" y="246">Epoch</text></svg>
-<p class="caption"><strong>Fig. 3.</strong> M9 validation errors (eV/Å) for 13 adsorbates on nine surface geometries. Epoch 0 is the pretrained model. The horizontal axis includes only completed epochs.</p></div></div>
+<p class="caption"><strong>Fig. 3.</strong> M9 validation errors (eV/Å) for 13 adsorbates on nine surface geometries. Epoch 0 is the pretrained model. The horizontal axis includes only completed epochs.</p></div>
 <p class="caption"><strong>Table X.</strong> Selected validation checkpoints. These results use different structures from Table VII and cannot establish whether M9 outperforms M8.</p>
 <div class="scroll"><table><thead><tr><th>Epoch</th><th>Step</th><th>Validation loss</th><th>Vector</th><th>Normal</th><th>In-plane</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0.06410</td><td>0.198</td><td>0.151</td><td>0.109</td></tr><tr><td>8</td><td>6915</td><td>0.01445</td><td>0.152</td><td>0.119</td><td>0.077</td></tr><tr><td>10</td><td>8640</td><td>0.01335</td><td>0.148</td><td>0.110</td><td>0.079</td></tr><tr><td>24</td><td>20783</td><td>0.01164</td><td>0.134</td><td>0.087</td><td>0.082</td></tr></tbody></table></div></section>
 <section class="card narrative-section" id="discussion"><p class="section-kicker">Discussion</p><h2>Site energies and local forces measure different errors</h2>

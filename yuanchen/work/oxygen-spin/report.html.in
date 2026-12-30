@@ -3,34 +3,28 @@
 <title>Spin-dependent DFT references and HyFF fine-tuning for Ga and O adsorption on β-Ga₂O₃(010) | Yuanchen Lyu</title>
 <link rel="stylesheet" href="type/katex/katex.min.css">
 <link rel="stylesheet" href="../../../style.css">
-<link rel="stylesheet" href="paper.css">
+<link rel="stylesheet" href="paper.css?v=single-1">
 <script defer src="type/katex/katex.min.js"></script>
 <script defer src="equations.js"></script>
 <body>
-<header class="profile-header">
+<header class="report-header">
 <div class="profile-card work-hero-card">
-<p class="eyebrow">Research note · Yuanchen Lyu</p>
-<h1>Spin-dependent DFT references and HyFF fine-tuning for Ga and O adsorption on β-Ga₂O₃(010)</h1>
-<p class="lead">How does spin polarization change the ranking of adsorption sites? Does fine-tuning improve force predictions along new migration paths?</p>
+<p class="eyebrow">Research note · Yuanchen Lyu · <time datetime="2026-12-30">30 December 2026</time></p>
+<h1>Spin-dependent DFT references and HyFF fine-tuning for Ga and O <span>adsorption on β-Ga₂O₃(010)</span></h1>
+<p class="lead">We compare HyFF and DeePMD against 28 pairs of DFT calculations and test HyFF fine-tuning on 22 structures with 29 adsorbates.</p>
 <div class="hero-actions"><a class="btn" href="#overview">Key findings</a><a class="btn ghost" href="../../index.html">Yuanchen Lyu</a><a class="btn ghost" href="../../../index.html">Group</a></div></div>
-<aside class="profile-facts card"><h2>Quick facts</h2>
-<ul class="facts-list"><li><strong>Surface</strong> β-Ga₂O₃(010)</li>
-<li><strong>Adsorbates</strong> Ga, O and Ga–O</li>
-<li><strong>Reference</strong> 28 paired DFT geometries</li>
-<li><strong>Models</strong> HyFF and DeePMD</li>
-<li><strong>Transfer test</strong> 22 structures with 29 adsorbates</li></ul>
-<p class="work-meta">Updated 30 December 2026</p></aside></header>
+</header>
 <main class="content work-detail">
 <section class="card narrative-intro" id="overview">
 <p class="section-kicker">Key findings</p>
 <h2>M8 leads overall, while M0 leads on the 12 new structures</h2>
-<div class="narrative-grid"><div class="section-copy">
+<div class="section-copy">
 <p>Across 22 test structures, <strong>HyFF M8 reduced the mean adsorbate force error by 9.5%</strong> relative to pretrained M0. The improvement came from the original ten structures. On the twelve added structures, M0 gave more accurate forces.</p>
 <p>For migration studies, M0 also gave the smaller energy errors on both static scans. <a href="#transfer">Compare all five models →</a></p>
 </div>
 <figure class="overview-plot"><figcaption>Mean adsorbate force error <span>eV/Å · lower is better</span></figcaption>
-$overview_plot</figure></div>
-<dl class="key-results compact-results">
+$overview_plot</figure>
+<dl class="highlights">
 <div><dt>Spin reference</dt><dd><a href="#sites"><strong>$flips of $pairs pairs</strong></a> reversed their energy ordering when spin polarization was enabled for oxygen.</dd></div>
 <div><dt>Training duration</dt><dd><a href="#m9"><strong>M9 · Epochs 8 and 24</strong></a> minimized in-plane error and combined validation loss, respectively.</dd></div>
 </dl></section>
@@ -137,9 +131,9 @@ $scans</details>
 <details><summary>Table IX. Additional checks at sites 059 and 092</summary><p class="caption"><strong>Table IX.</strong> Additional oxygen checks. Force errors in eV/Å and absolute error in E₀₉₂ − E₀₅₉ in eV.</p>
 $external</details>
 </section><section class="card narrative-section" id="m9"><p class="section-kicker">M9 · Validation</p><h2>In-plane error reaches its minimum before validation loss</h2>
-<div class="narrative-grid"><div><p>M9 restarted from pretrained weights with the M8 weighting and a 50-epoch learning-rate schedule. Training reached the GPU memory limit during epoch 25. Epoch 24 was the last complete checkpoint and minimized the combined validation loss among completed epochs. The in-plane error reached its minimum at epoch 8. The changed schedule precludes treating epoch 10 as a repeat of the M8 endpoint.</p></div><div class="curve">
+<p>M9 restarted from pretrained weights with the M8 weighting and a 50-epoch learning-rate schedule. Training reached the GPU memory limit during epoch 25. Epoch 24 was the last complete checkpoint and minimized the combined validation loss among completed epochs. The in-plane error reached its minimum at epoch 8. The changed schedule precludes treating epoch 10 as a repeat of the M8 endpoint.</p><div class="curve">
 $curve
-<p class="caption"><strong>Fig. 3.</strong> M9 validation errors (eV/Å) for 13 adsorbates on nine surface geometries. Epoch 0 is the pretrained model. The horizontal axis includes only completed epochs.</p></div></div>
+<p class="caption"><strong>Fig. 3.</strong> M9 validation errors (eV/Å) for 13 adsorbates on nine surface geometries. Epoch 0 is the pretrained model. The horizontal axis includes only completed epochs.</p></div>
 <p class="caption"><strong>Table X.</strong> Selected validation checkpoints. These results use different structures from Table VII and cannot establish whether M9 outperforms M8.</p>
 $epoch_table</section>
 <section class="card narrative-section" id="discussion"><p class="section-kicker">Discussion</p><h2>Site energies and local forces measure different errors</h2>
