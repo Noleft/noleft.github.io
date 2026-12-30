@@ -71,7 +71,15 @@ def progress(read,table,vals,mae):
             color = 'On' if row[0] in ('M0','M8') else 'Off'
             comparison += f'<div class="bar"><span>{row[0]}</span><div><i class="{color}" style="width:{row[column]/ceiling*100:.3f}%"></i></div>{row[column]:.3f}</div>'
         comparison += '</article>'
-    return dict(comparison=comparison+'</div>',
+    overview = '<div class="legend"><span>M0 · Pretrained</span><span>M8 · Fine-tuned</span></div>'
+    top = max(vector(m,k) for m in ('M0','M8') for k in ('SP33','SP100','all'))
+    for k, label in [('SP33','Original 10'),('SP100','Added 12'),('all','All 22')]:
+        overview += f'<div class="subset"><span>{label}</span><div>'
+        for m in ('M0','M8'):
+            val=vector(m,k)
+            overview += f'<div class="series {m}" aria-label="{m} {val:.3f}"><i style="width:{100*val/top:.2f}%"></i><b>{val:.3f}</b></div>'
+        overview += '</div></div>'
+    return dict(overview_plot=overview,comparison=comparison+'</div>',
         expanded=table('System|Model|ISPIN|Force error|Pair MAE',spin),
         seeds=table('ID|M (2)|M (0.5)|ΔE|Fy (2)|Fy (0.5)',([r['id']]+vals(r,'mag_from2 mag_from05 E05_minus_E2 Fy_from2 Fy_from05') for r in read('spin28_seed_check'))),
         early=table('Model|Adsorbate|All components|Pair MAE',history),
